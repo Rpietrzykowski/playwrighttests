@@ -46,7 +46,7 @@ cd e2e
 | Argument | Wartości | Znaczenie |
 |---|---|---|
 | środowisko | `localhost`, `production` | adres z `config/hosts.json` i zmienne z `env/<środowisko>.env` |
-| profil | `smoke`, `regression`, `dev` | uruchamia scenariusze z tagiem `@smoke`, `@regression` lub `@dev` |
+| profil | `smoke`, `regression`, `dev`, `dryrun` | scenariusze z tagiem `@smoke`, `@regression` lub `@dev`; `dryrun` sprawdza bez przeglądarki, czy każdy krok ma dokładnie jedną definicję |
 
 Przykłady:
 
@@ -54,6 +54,8 @@ Przykłady:
 ./run_test.sh localhost smoke                            # szybki zestaw
 ./run_test.sh localhost regression                       # pełny zestaw
 HEADLESS=true RETRY=0 ./run_test.sh localhost regression # bez okna przeglądarki i bez ponowień
+./run_test.sh localhost dryrun                           # tylko dopasowanie kroków, aplikacja nie jest potrzebna
+TEST_PASSWORD=... ./run_test.sh production smoke         # sekrety produkcji podaje się w poleceniu albo jako sekret CI
 ```
 
 Scenariusz otagowany nazwą środowiska (np. `@production`) zostaje pominięty na pozostałych środowiskach.

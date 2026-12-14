@@ -53,8 +53,7 @@ export const getCurrentPageId = (
 
     if(!currentPageId) {
         throw Error(
-            `Failed to get page name from current route ${currentPageId}, \
-            possible pages: ${JSON.stringify((pagesConfig))}`
+            `Failed to get page name from current route ${currentPath}, possible pages: ${JSON.stringify(pagesConfig)}`
         )
     }
 

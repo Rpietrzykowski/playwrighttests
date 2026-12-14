@@ -58,5 +58,7 @@ const common = `./src/features/**/*.feature
 const dev = generateCucumberRuntimeTag(common, environment, getEnvList(), 'dev');
 const smoke = generateCucumberRuntimeTag(common, environment, getEnvList(), 'smoke');
 const regression = generateCucumberRuntimeTag(common, environment, getEnvList(), 'regression');
+// no browser: fails on undefined or ambiguous steps across all features
+const dryrun = `${common} --dry-run`;
 
-export { dev, smoke, regression }
+export { dev, smoke, regression, dryrun }

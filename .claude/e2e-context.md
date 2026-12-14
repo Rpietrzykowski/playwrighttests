@@ -1,7 +1,7 @@
 # Kontekst frameworka e2e (wspólny dla agentów test-*)
 
 ## Stos i struktura
-- Cucumber (Gherkin) + Playwright + TypeScript, transpilacja Babel (`e2e/src` → `e2e/dist`).
+- Cucumber (Gherkin) + Playwright + TypeScript uruchamiany przez `ts-node` (bez kroku budowania).
 - Scenariusze: `e2e/src/features/**/*.feature`. Tagi `@smoke` / `@regression`, profile w `e2e/src/index.ts` (dev/smoke/regression).
 - Kroki: `e2e/src/step-definitions/` (akcje) i `step-definitions/assertions/` (asercje). Kroki są generyczne i sterowane regexem.
 - Selektory tylko w `e2e/config/mappings/<strona>.json` (klucz czytelny → selektor, najlepiej `[data-id='...']`).
@@ -23,9 +23,9 @@
 
 ## Pułapki znane z poprzednich przebiegów
 - Gherkin przycina spacje w komórkach tabeli Examples. Wartości złożone z samych spacji podawaj wprost w kroku: `with "   "`.
-- Regex widoczności ma literówkę, cudzysłów na końcu: `the "x" should( not)? be displayed"`. Istniejące feature'y z niej korzystają, więc jej nie poprawiaj.
+- Sekrety (np. `TEST_PASSWORD` dla `production`) nie leżą w repo. Podawaj je w poleceniu albo jako sekret CI, a w krokach używaj `$.NAZWA` (działa w `fill in` i w `contain the value`).
 - Akcje w `support/` używają `locator(...).first()`, więc klikają pierwszy pasujący element. Po filtrowaniu listy sprawdź liczność (`I should see "1" "contact" displayed`), zanim klikniesz.
-- `the "x" should be displayed"` sprawdza realną widoczność (choć jeden pasujący element widoczny, `locator.visible()`). `I should see "N" "x" displayed` liczy tylko widoczne elementy.
+- `the "x" should be displayed` sprawdza realną widoczność (choć jeden pasujący element widoczny, `locator.visible()`). `I should see "N" "x" displayed` liczy tylko widoczne elementy.
 - W nazwach scenariuszy nie używaj `"`. Z nazwy powstaje katalog na wideo i screenshoty, a na Windows `"` jest w nim niedozwolony.
 - `equal the text` porównuje surowy `textContent` przez `===`, bez trim. `equal the value` czyta `el.value`, działa też dla `<select>`.
 - `SCRIPT_TIMEOUT=15000` jest dłuższy niż `waitFor` (10 s), więc nieudana asercja kończy się błędem `Wait time of 10000 ms exceeded` (z ostatnim wyjątkiem predykatu). Brak klucza w mappingu rzuca `No mapping for "x"`.
@@ -39,4 +39,5 @@
 - Aplikacja: `BROWSER=none PORT=3000 yarn start` w katalogu głównym. Czekaj, aż `curl localhost:3000` zwróci 200. Zatrzymaj ją po testach.
 - Testy: w `e2e/` uruchom `HEADLESS=true RETRY=0 ./run_test.sh localhost <smoke|regression|dev>`. Zmienne podane w poleceniu nadpisują `env/common.env`, a `RETRY=0` jest potrzebne do wykrywania flaky.
 - `run_test.sh` sam przełącza się na `corepack yarn`, gdy `yarn` nie ma w PATH.
+- Szybka bramka bez przeglądarki i bez aplikacji: `./run_test.sh localhost dryrun`. Pada na krokach niezdefiniowanych i niejednoznacznych we wszystkich `.feature`.
 - `run_test.sh` zwraca kod różny od 0, gdy któryś scenariusz padnie. Raport: `e2e/reports/report.json` i `cucumber-html-report.html`.

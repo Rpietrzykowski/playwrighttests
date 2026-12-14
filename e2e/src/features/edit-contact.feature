@@ -22,12 +22,12 @@ Feature: As a user I expect to be able to edit contacts
 
     Then I am directed to the "home" page
     And I fill in the "search" input with "Bethany Edited"
-    And the "contact" should be displayed"
+    And the "contact" should be displayed
     And the "name" should equal the text "Bethany Edited"
     And the "gender" should equal the text "Other"
     And the "address" should equal the text "Dluga 1, Gdansk"
     And I fill in the "search" input with "Bethany Thornton"
-    And the "contact" should not be displayed"
+    And the "contact" should not be displayed
 
   @regression
   Scenario: As a user I expect cancelling an edit to keep the original contact
@@ -43,7 +43,7 @@ Feature: As a user I expect to be able to edit contacts
     And I fill in the "search" input with "Bethany Thornton"
     And the "name" should equal the text "Bethany Thornton"
     And I fill in the "search" input with "Should Not Be Saved"
-    And the "contact" should not be displayed"
+    And the "contact" should not be displayed
 
   @regression
   Scenario: As a user I do not expect edited contacts to persist after a page refresh
@@ -57,9 +57,9 @@ Feature: As a user I expect to be able to edit contacts
     Then I am directed to the "home" page
     And I refresh the "home" page
     And I fill in the "search" input with "Bethany Refreshed"
-    Then the "contact" should not be displayed"
+    Then the "contact" should not be displayed
     And I fill in the "search" input with "Bethany Thornton"
-    And the "contact" should be displayed"
+    And the "contact" should be displayed
 
   @regression
   Scenario Outline: As a user I expect validation when saving an edited contact with an empty <field>

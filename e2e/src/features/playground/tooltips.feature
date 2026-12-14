@@ -9,4 +9,4 @@ Feature: As a user I can interact with tooltips
     And the "tooltip" "title" attribute should contain the text "This is a tooltip"
     Then the "tooltip" "title" attribute should not contain the text "This is not a tooltip"
     And I click the "show hide button" button
-    And the "show hide text" should not be displayed"
+    And the "show hide text" should not be displayed
