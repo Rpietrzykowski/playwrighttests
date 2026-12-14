@@ -1,7 +1,7 @@
 {
   "home": {
     "route": "/",
-    "regex": "^/$"
+    "regex": "^/(tasks)?$"
   },
   "create contact": {
     "route": "/tasks/create",

@@ -6,11 +6,11 @@ Feature: As a user I expect to be able to delete contacts
     Given I am on the "home" page
     And I fill in the "search" input with "Bethany Thornton"
     And I should see "1" "contact" displayed
-    And the "no items message" should not be displayed"
+    And the "no items message" should not be displayed
     And I click accept on the alert dialog
     When I click the "delete" button
     Then the alert dialog should contain text "Are you sure you want to remove this contact?"
-    And the "contact" should not be displayed"
+    And the "contact" should not be displayed
     And the "no items message" should contain text "There are no items to display"
     And I fill in the "search" input with ""
     And I should see "49" "contact" displayed
@@ -25,7 +25,7 @@ Feature: As a user I expect to be able to delete contacts
     Then I should see "49" "contact" displayed
     And the "1st" "name" should contain the text "Alea Nieves"
     And I fill in the "search" input with "Abraham Perry"
-    And the "contact" should not be displayed"
+    And the "contact" should not be displayed
     And I fill in the "search" input with "Bethany Thornton"
     And I should see "1" "contact" displayed
 
@@ -41,7 +41,7 @@ Feature: As a user I expect to be able to delete contacts
     Then I should see "1" "contact" displayed
     And the "name" should equal the text "Denton Maxwell"
     And I fill in the "search" input with "Denton Obrien"
-    And the "contact" should not be displayed"
+    And the "contact" should not be displayed
 
   @regression
   Scenario: As a user I expect dismissing the confirmation to keep the contact
@@ -63,7 +63,7 @@ Feature: As a user I expect to be able to delete contacts
     And I should see "1" "contact" displayed
     And I click accept on the alert dialog
     When I click the "delete" button
-    Then the "contact" should not be displayed"
+    Then the "contact" should not be displayed
     And I refresh the "home" page
     And I should see "50" "contact" displayed
     And I fill in the "search" input with "Bethany Thornton"

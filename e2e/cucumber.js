@@ -1,1 +1,2 @@
-module.exports = require('./dist')
+require('ts-node/register')
+module.exports = require('./src')

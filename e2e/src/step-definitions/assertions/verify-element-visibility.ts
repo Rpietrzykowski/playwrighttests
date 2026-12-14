@@ -7,7 +7,7 @@ import {logger} from "../../../logger";
 import {elementDisplayed, elementDisplayedAtIndex, getDisplayedElementCount} from "../../support/html-behavior";
 
 Then(
-    /^the "([^"]*)" should( not)? be displayed"$/,
+    /^the "([^"]*)" should( not)? be displayed$/,
     async function(this: ScenarioWorld, elementKey: ElementKey, negate:boolean) {
         const {
             screen: { page },
@@ -26,7 +26,7 @@ Then(
 )
 
 Then(
-    /^the "([0-9]+th|[0-9]+st|[0-9]+nd|[0-9]+rd)" "([^"]*)" should( not)? be displayed"$/,
+    /^the "([0-9]+th|[0-9]+st|[0-9]+nd|[0-9]+rd)" "([^"]*)" should( not)? be displayed$/,
     async function(this: ScenarioWorld, elementPosition: string, elementKey: ElementKey, negate:boolean) {
         const {
             screen: { page },

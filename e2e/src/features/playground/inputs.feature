@@ -47,11 +47,11 @@ Feature: As a user I can interact with auto complete inputs
     And I click the "playground" button
     When I am directed to the "playground" page
     And I fill in the "movies" input with "The G"
-    And the "the godfather" should be displayed"
+    And the "the godfather" should be displayed
     And I press the "ArrowDown" key
     And I press the "Enter" key
     Then the "movies" should equal the value "The Godfather"
-    And the "the godfather" should not be displayed"
+    And the "the godfather" should not be displayed
 
   @regression
   Scenario: As a user I can navigate autocomplete options with arrow keys before selecting
@@ -59,7 +59,7 @@ Feature: As a user I can interact with auto complete inputs
     And I click the "playground" button
     When I am directed to the "playground" page
     And I fill in the "movies" input with "The G"
-    And the "the godfather" should be displayed"
+    And the "the godfather" should be displayed
     And I press the "ArrowDown" key
     And I press the "ArrowDown" key
     And I press the "Enter" key

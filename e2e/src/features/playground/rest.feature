@@ -12,4 +12,4 @@ Feature: As a user I can see data loaded from a REST API
     And the "3rd" "full name" should contain the text "Clementine Bauch"
     And the "4th" "full name" should contain the text "Patricia Lebsack"
     And the "5th" "full name" should contain the text "Chelsey Dietrich"
-    And the "6th" "full name" should not be displayed"
+    And the "6th" "full name" should not be displayed

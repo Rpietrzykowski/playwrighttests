@@ -13,6 +13,7 @@ import {
 } from "../../support/html-behavior";
 import {logger} from "../../../logger";
 import {waitForSelector} from "../../support/wait-for-behavior";
+import {parseInput} from "../../support/input-helper";
 
 Then(
     /^the "([^"]*)" should( not)? contain text "(.*)"$/,
@@ -82,7 +83,7 @@ Then (
 
             if (elementStable){
                 const elementAttribute = await getValue(page, elementIdentifier)
-                return elementAttribute?.includes(elementValue) === !negate
+                return elementAttribute?.includes(parseInput(elementValue, globalConfig)) === !negate
             } else {
                 return elementStable
             }

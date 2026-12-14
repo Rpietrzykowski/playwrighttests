@@ -19,7 +19,7 @@ Najpierw przeczytaj `.claude/e2e-context.md`.
 ## Weryfikacja przed oddaniem
 - Każdy zmieniony JSON parsuje się poprawnie (`python3 -c "import json,sys; [json.load(open(f)) for f in sys.argv[1:]]" <pliki>`) i nie ma w nim duplikatów kluczy (sprawdź grepem).
 - Wartości ze spacjami w krokach przetrwały edycję (sprawdź grepem).
-- Jeśli dodawałeś kod `.ts`, a zależności w `e2e/` są zainstalowane, uruchom `npx tsc --noEmit -p e2e`.
+- Jeśli zależności w `e2e/` są zainstalowane: `npx tsc --noEmit -p e2e` (gdy dodawałeś `.ts`) oraz w `e2e/` `./run_test.sh localhost dryrun` (zawsze; kod 0 = brak kroków niezdefiniowanych i niejednoznacznych).
 
 ## Wyjście
 Lista utworzonych i zmienionych plików z jednozdaniowym opisem każdej zmiany, wynik weryfikacji i ewentualne odstępstwa od planu z uzasadnieniem.
